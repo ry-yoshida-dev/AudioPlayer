@@ -33,5 +33,7 @@ from pathlib import Path
 from audio_handler import AudioReaderFactory
 from audio_player_server import AudioLibrary, AudioServer
 
-AudioServer(AudioLibrary(Path("~/Music").expanduser(), AudioReaderFactory()), port=8000).serve_forever()
+AudioServer(
+    AudioLibrary(Path("~/Music").expanduser(), AudioReaderFactory()), port=8000
+).serve_forever()
 ```
