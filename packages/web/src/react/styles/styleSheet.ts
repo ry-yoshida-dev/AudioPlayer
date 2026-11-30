@@ -75,8 +75,7 @@ export const playerStyleSheet: string = `
 
 @container (max-width: 420px) {
   .apui-row { flex-wrap: wrap; row-gap: 4px; }
-  .apui-seek { order: 10; flex-basis: 100%; }
-  .apui-speed { margin-left: auto; }
+  .apui-speed { flex-basis: 100%; justify-content: flex-end; }
   .apui-status { margin-left: 0; }
 }
 `;
