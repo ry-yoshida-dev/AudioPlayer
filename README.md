@@ -31,7 +31,15 @@ uv run --directory servers/python audio-player-server ~/Music --port 8000
 npm run dev --workspace examples/web
 ```
 
-Then open the URL Vite prints. In your own React app:
+Then open the URL Vite prints. In your own React app, install both packages from a GitHub release in one command,
+since `@audio-player/web` depends on `@audio-player/core`, which is not on the npm registry:
+
+```bash
+release=https://github.com/ry-yoshida-dev/AudioPlayer/releases/download/v0.1.0
+npm install "${release}/audio-player-core-0.1.0.tgz" "${release}/audio-player-web-0.1.0.tgz"
+```
+
+Then render the player:
 
 ```tsx
 import { AudioPlayer } from "@audio-player/web";
@@ -43,3 +51,6 @@ import { AudioPlayer } from "@audio-player/web";
 
 GitHub Actions runs the npm `test`, `typecheck`, `lint` and `format:check` scripts, plus ruff, mypy, basedpyright and
 pytest for [servers/python](servers/python), on every push and pull request.
+Pushing a `v*` tag whose version every package under [packages](packages) carries runs the same npm checks and attaches
+the packed packages (`audio-player-core-<version>.tgz`, `audio-player-web-<version>.tgz`) to a GitHub release, for apps
+that install them from the release URL.
