@@ -37,7 +37,9 @@ class AudioLibrary:
             raise NotADirectoryError(f"Audio library root is not a directory: {root}")
         self._root: Path = root.resolve()
         self._reader_factory: AudioReaderFactory[ArrayLike] = reader_factory
-        self._extensions: frozenset[str] = SupportedExtensions.of(reader_factory.backend)
+        self._extensions: frozenset[str] = SupportedExtensions.get_extensions(
+            reader_factory.backend
+        )
 
     @property
     def root(self) -> Path:

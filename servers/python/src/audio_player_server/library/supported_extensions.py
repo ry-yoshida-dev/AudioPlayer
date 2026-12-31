@@ -16,7 +16,7 @@ class SupportedExtensions:
     )
 
     @classmethod
-    def of(cls, backend: AudioBackend) -> frozenset[str]:
+    def get_extensions(cls, backend: AudioBackend) -> frozenset[str]:
         """
         Return the lower-case extensions, with leading dots, a backend decodes.
 
